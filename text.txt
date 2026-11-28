@@ -1,0 +1,7 @@
+1. Detect code changes pushed to github
+2. start a github runner
+3. download our project code
+4. build the website
+5. test whether the website was built correctly
+6. upload the website as a deployment artifact
+7. deploy it to github pages

@@ -1,0 +1,50 @@
+name: Automatic Website Deployment
+
+on:
+    push:
+        branches:
+            - main
+    
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+concurrency:
+    group: pages
+    cancel-in-progress: true
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Download Project Code 
+              uses: actions/checkout@v4
+
+            - name: Setup Github Pages
+              uses: actions/configure-page@v5
+
+            - name: Build Website
+              run: |
+               mkdir dist
+               cp index.html dist/index.html
+
+            - name: Test Website
+              run: |
+                test -f dist/index.html
+                grep -q "<h1" dist/index.html
+                echo "Website test successful!"
+
+            - name: Upload Website Artifact
+              uses: actions/upload-pages-artifact@v4
+              with:
+                path: ./dist
+
+            - name: Deploy Website
+              id: deployment
+              uses: actions/deploy-pages@v4
+              
+
